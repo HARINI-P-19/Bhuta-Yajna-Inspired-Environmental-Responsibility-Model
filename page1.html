@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bhuta-Yajna | Origins & Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --saffron:#E8720C;--deep:#B35900;--gold:#C9A84C;--pale:#E8D5A0;
+  --cream:#FAF3E8;--warm:#FDF9F2;
+  --fd:#0D1A0D;--fm:#1A301A;--fl:#2A4A2A;--fa:#3A6A3A;
+  --leaf:#5C8C3E;
+  --td:#1C1208;--tm:#3A2A10;--tl:#7A6040;
+  --bg:rgba(201,168,76,0.18);--bs:rgba(232,114,12,0.22);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Cormorant Garamond',Georgia,serif;background:var(--warm);color:var(--td);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--saffron);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(13,26,13,0.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,168,76,0.1);height:58px;display:flex;align-items:center;padding:0 36px;gap:32px;}
+.nav-logo{font-family:'Cinzel Decorative',serif;font-size:.78rem;color:var(--gold);text-decoration:none;white-space:nowrap;}
+.nav-pages{display:flex;gap:0;list-style:none;margin-left:auto;}
+.nav-pages a{font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,243,232,.45);text-decoration:none;padding:7px 14px;transition:color .2s;}
+.nav-pages a:hover,.nav-pages a.active{color:var(--gold);}
+.nav-pages a.active{border-bottom:2px solid var(--saffron);}
+.nprog{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,var(--saffron),var(--gold));transition:width .1s;}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(165deg,#060E06 0%,var(--fd) 45%,#080D08 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 24px 70px;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 30% 40%,rgba(232,114,12,.09) 0%,transparent 65%),radial-gradient(ellipse 40% 55% at 75% 65%,rgba(201,168,76,.07) 0%,transparent 65%);}
+.ring{position:absolute;border-radius:50%;border:1px solid;top:50%;left:50%;transform:translate(-50%,-50%);}
+.r1{width:780px;height:780px;border-color:rgba(201,168,76,.06);animation:spin 140s linear infinite;}
+.r2{width:560px;height:560px;border-color:rgba(232,114,12,.08);animation:spin 90s linear infinite reverse;}
+.r3{width:360px;height:360px;border-color:rgba(201,168,76,.06);animation:spin 65s linear infinite;}
+.r4{width:200px;height:200px;border-color:rgba(232,114,12,.09);animation:spin 45s linear infinite reverse;}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+.badge{display:inline-block;font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);background:rgba(201,168,76,.09);border:1px solid rgba(201,168,76,.22);padding:7px 22px;margin-bottom:32px;position:relative;animation:fu .8s ease both;}
+h1{font-family:'Cinzel Decorative',serif;font-size:clamp(2.6rem,7vw,5.2rem);color:var(--cream);line-height:1.05;margin-bottom:14px;position:relative;animation:fu .8s .15s ease both;}
+h1 em{color:var(--saffron);font-style:normal;}
+.sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.05rem,2.5vw,1.45rem);color:rgba(250,243,232,.62);margin-bottom:36px;animation:fu .8s .28s ease both;}
+.hero-body{max-width:640px;font-size:clamp(.95rem,1.8vw,1.08rem);color:rgba(250,243,232,.52);line-height:1.9;margin-bottom:48px;animation:fu .8s .42s ease both;}
+.page-nav-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fu .8s .56s ease both;}
+.btn{font-family:'Josefin Sans',sans-serif;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;padding:13px 34px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .25s;}
+.btn-fill{background:var(--saffron);color:#fff;border:none;}
+.btn-fill:hover{background:var(--deep);transform:translateY(-2px);box-shadow:0 8px 26px rgba(232,114,12,.35);}
+.btn-out{background:transparent;color:var(--gold);border:1px solid rgba(201,168,76,.38);}
+.btn-out:hover{background:rgba(201,168,76,.1);}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-family:'Josefin Sans',sans-serif;font-size:8.5px;letter-spacing:3px;text-transform:uppercase;color:rgba(201,168,76,.32);display:flex;flex-direction:column;align-items:center;gap:8px;animation:fu .9s 1s ease both;}
+.scroll-hint::after{content:'';width:1px;height:44px;background:linear-gradient(to bottom,rgba(201,168,76,.32),transparent);animation:pl 2s ease infinite;}
+@keyframes pl{0%,100%{opacity:.3;}50%{opacity:1;}}
+@keyframes fu{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTIONS */
+.sec{padding:88px 24px;}
+.wrap{max-width:1100px;margin:0 auto;}
+.wrap-sm{max-width:820px;margin:0 auto;}
+.slabel{display:block;font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:4px;text-transform:uppercase;color:var(--saffron);margin-bottom:14px;}
+.stitle{font-family:'Cinzel Decorative',serif;font-size:clamp(1.45rem,3.4vw,2.5rem);color:var(--td);margin-bottom:18px;line-height:1.2;}
+.stitle.light{color:var(--cream);}
+.sbody{font-size:clamp(.97rem,1.75vw,1.08rem);color:var(--tl);line-height:1.88;}
+.divider{width:56px;height:2px;background:linear-gradient(90deg,var(--saffron),var(--gold));margin:22px 0;}
+.divider.c{margin-left:auto;margin-right:auto;}
+
+/* ABSTRACT */
+.abs-sec{background:var(--cream);}
+.abs-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+@media(max-width:760px){.abs-grid{grid-template-columns:1fr;gap:36px;}}
+.abs-text p{font-size:1.03rem;color:var(--tm);line-height:1.92;margin-bottom:15px;}
+.abs-cards{display:flex;flex-direction:column;gap:14px;}
+.abs-card{background:var(--warm);border:1px solid rgba(201,168,76,.18);border-left:3px solid var(--saffron);padding:22px 26px;}
+.abs-card h4{font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--saffron);margin-bottom:9px;}
+.abs-card p{font-size:.9rem;color:var(--tl);line-height:1.73;}
+
+/* PANCHA */
+.pancha-sec{background:var(--fd);}
+.pancha-hd{text-align:center;margin-bottom:56px;}
+.pancha-hd .sbody{color:rgba(250,243,232,.57);max-width:620px;margin:0 auto;}
+.pancha-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;}
+@media(max-width:860px){.pancha-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:520px){.pancha-grid{grid-template-columns:1fr 1fr;}}
+.pc{padding:34px 18px;text-align:center;border:1px solid rgba(201,168,76,.07);background:rgba(250,243,232,.03);transition:background .3s;position:relative;overflow:hidden;}
+.pc.feat{background:linear-gradient(155deg,rgba(232,114,12,.14),rgba(232,114,12,.04));border-color:rgba(232,114,12,.32);}
+.pc.feat::before{content:'★ Our Focus';position:absolute;top:0;left:0;right:0;background:var(--saffron);font-family:'Josefin Sans',sans-serif;font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:#fff;padding:5px;text-align:center;}
+.pc:hover{background:rgba(232,114,12,.07);}
+.pc-num{font-family:'Cinzel Decorative',serif;font-size:.65rem;color:rgba(201,168,76,.35);display:block;margin-bottom:10px;}
+.pc-icon{font-size:1.9rem;display:block;margin-bottom:14px;}
+.pc-name{font-family:'Cinzel Decorative',serif;font-size:.72rem;color:var(--gold);margin-bottom:9px;line-height:1.3;}
+.pc-desc{font-size:.8rem;color:rgba(250,243,232,.48);line-height:1.65;}
+
+/* WHY NOW */
+.why-sec{background:var(--warm);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:46px;}
+@media(max-width:660px){.why-grid{grid-template-columns:1fr;}}
+.wc{padding:38px 34px;background:var(--cream);border:1px solid rgba(201,168,76,.16);}
+.wc h3{font-family:'Cinzel Decorative',serif;font-size:.92rem;color:var(--saffron);margin-bottom:13px;line-height:1.35;}
+.wc p{font-size:.96rem;color:var(--tl);line-height:1.85;margin-bottom:12px;}
+
+/* THEORY */
+.theory-sec{background:var(--cream);}
+.theory-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:44px;}
+@media(max-width:660px){.theory-grid{grid-template-columns:1fr;}}
+.tc{background:var(--fd);padding:38px 30px;position:relative;}
+.tc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--saffron),var(--gold));}
+.tc-tag{display:inline-block;font-family:'Josefin Sans',sans-serif;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--saffron);background:rgba(232,114,12,.1);border:1px solid rgba(232,114,12,.18);padding:4px 10px;margin-bottom:14px;}
+.tc h3{font-family:'Cinzel Decorative',serif;font-size:.88rem;color:var(--gold);margin-bottom:12px;line-height:1.35;}
+.tc p{font-size:.9rem;color:rgba(250,243,232,.58);line-height:1.82;margin-bottom:12px;}
+
+/* RAMAYANA TABS */
+.rama-sec{background:var(--fm);}
+.rama-hd{text-align:center;margin-bottom:56px;}
+.rama-hd .sbody{color:rgba(250,243,232,.57);max-width:620px;margin:0 auto;}
+.tabs{display:flex;gap:2px;margin-bottom:36px;flex-wrap:wrap;justify-content:center;}
+.tab{font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:10px 18px;background:rgba(250,243,232,.04);border:1px solid rgba(201,168,76,.09);color:rgba(201,168,76,.45);cursor:pointer;transition:all .2s;}
+.tab.on,.tab:hover{background:rgba(232,114,12,.11);border-color:rgba(232,114,12,.28);color:var(--saffron);}
+.kc{display:none;}
+.kc.on{display:block;}
+.ki{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;}
+@media(max-width:660px){.ki{grid-template-columns:1fr;}}
+.kt h3{font-family:'Cinzel Decorative',serif;font-size:1.05rem;color:var(--gold);margin-bottom:14px;}
+.kt p{font-size:.95rem;color:rgba(250,243,232,.63);line-height:1.85;margin-bottom:13px;}
+.kl{display:flex;flex-direction:column;gap:12px;}
+.kli{background:rgba(250,243,232,.04);border:1px solid rgba(201,168,76,.09);border-left:3px solid var(--saffron);padding:16px 18px;}
+.kli strong{font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--saffron);display:block;margin-bottom:5px;}
+.kli p{font-size:.86rem;color:rgba(250,243,232,.52);line-height:1.68;}
+
+/* VALUES */
+.val-sec{background:var(--warm);}
+.val-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:2px;margin-top:44px;}
+.vc{background:var(--cream);border:1px solid rgba(201,168,76,.16);padding:36px 24px;text-align:center;transition:all .3s;cursor:default;position:relative;overflow:hidden;}
+.vc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--saffron),var(--gold));transform:scaleX(0);transition:transform .3s;transform-origin:left;}
+.vc:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.07);}
+.vc:hover::after{transform:scaleX(1);}
+.vi{font-size:2rem;margin-bottom:18px;display:block;}
+.vn{font-family:'Cinzel Decorative',serif;font-size:.82rem;color:var(--td);margin-bottom:5px;}
+.vs{font-family:'Josefin Sans',sans-serif;font-size:8.5px;letter-spacing:3px;text-transform:uppercase;color:var(--saffron);margin-bottom:14px;display:block;}
+.vd{font-size:.88rem;color:var(--tl);line-height:1.73;}
+
+/* NEXT PAGE CTA */
+.next-cta{background:var(--saffron);padding:72px 24px;text-align:center;}
+.next-cta h2{font-family:'Cinzel Decorative',serif;font-size:clamp(1.4rem,3.5vw,2.2rem);color:#fff;margin-bottom:14px;}
+.next-cta p{font-size:1.05rem;color:rgba(255,255,255,.78);max-width:560px;margin:0 auto 36px;line-height:1.8;}
+.next-meta{font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:28px;}
+
+/* CHATBOT */
+#cbtn{position:fixed;bottom:28px;right:28px;z-index:600;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--deep));border:none;cursor:pointer;font-size:1.4rem;color:#fff;box-shadow:0 8px 28px rgba(232,114,12,.48);transition:transform .2s,box-shadow .2s;display:flex;align-items:center;justify-content:center;}
+#cbtn:hover{transform:scale(1.09);box-shadow:0 12px 36px rgba(232,114,12,.6);}
+#cwin{position:fixed;bottom:100px;right:28px;z-index:600;width:360px;max-height:520px;background:var(--warm);border:1px solid rgba(201,168,76,.22);box-shadow:0 20px 56px rgba(0,0,0,.18);display:flex;flex-direction:column;transform:scale(.87) translateY(18px);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.34,1.56,.64,1);transform-origin:bottom right;}
+#cwin.open{transform:scale(1) translateY(0);opacity:1;pointer-events:auto;}
+.chd{background:linear-gradient(90deg,var(--fd),var(--fl));padding:16px 18px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.cav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.cinfo{flex:1;}
+.cname{font-family:'Cinzel Decorative',serif;font-size:.76rem;color:var(--cream);display:block;}
+.cst{font-family:'Josefin Sans',sans-serif;font-size:8.5px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;}
+.cx{background:none;border:none;color:rgba(250,243,232,.38);cursor:pointer;font-size:1rem;transition:color .2s;}
+.cx:hover{color:var(--cream);}
+.cms{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:11px;}
+.cms::-webkit-scrollbar{width:3px;}
+.cms::-webkit-scrollbar-thumb{background:rgba(201,168,76,.18);}
+.mb,.mu{max-width:88%;font-size:.88rem;line-height:1.65;padding:11px 15px;}
+.mb{background:var(--cream);color:var(--td);border:1px solid rgba(201,168,76,.14);align-self:flex-start;border-radius:2px 10px 10px 10px;}
+.mu{background:var(--fm);color:var(--cream);align-self:flex-end;border-radius:10px 2px 10px 10px;}
+.tyd{display:flex;gap:4px;align-items:center;padding:11px 15px;background:var(--cream);border:1px solid rgba(201,168,76,.14);align-self:flex-start;width:52px;border-radius:2px 10px 10px 10px;}
+.tyd span{width:5px;height:5px;border-radius:50%;background:var(--tl);animation:bounce 1.2s infinite;}
+.tyd span:nth-child(2){animation-delay:.2s;}
+.tyd span:nth-child(3){animation-delay:.4s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-5px);}}
+.cchips{padding:0 14px 10px;display:flex;flex-wrap:wrap;gap:6px;}
+.chip{font-family:'Josefin Sans',sans-serif;font-size:8px;letter-spacing:1px;text-transform:uppercase;background:rgba(232,114,12,.07);border:1px solid rgba(232,114,12,.18);color:var(--saffron);padding:5px 10px;cursor:pointer;transition:background .2s;}
+.chip:hover{background:rgba(232,114,12,.14);}
+.cinp{padding:11px 14px;border-top:1px solid rgba(201,168,76,.13);display:flex;gap:9px;flex-shrink:0;}
+#inp{flex:1;border:1px solid rgba(201,168,76,.18);background:var(--cream);padding:9px 13px;font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--td);outline:none;transition:border-color .2s;}
+#inp:focus{border-color:var(--saffron);}
+#send{background:var(--saffron);border:none;color:#fff;padding:9px 15px;cursor:pointer;font-size:.95rem;transition:background .2s;}
+#send:hover{background:var(--deep);}
+@media(max-width:460px){#cwin{width:calc(100vw - 20px);right:10px;}#cbtn{right:14px;bottom:18px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="page1.html">Bhuta-Yajna · BDSLF</a>
+  <ul class="nav-pages">
+    <li><a href="page1.html" class="active">① Origins</a></li>
+    <li><a href="page2.html">② Framework</a></li>
+    <li><a href="page3.html">③ Impact & Quiz</a></li>
+  </ul>
+  <div class="nprog" id="nprog"></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div>
+  <span class="badge">Page 1 of 3 · Origins & Concept · Course 22ADM211</span>
+  <h1>Bhuta-<em>Yajna</em></h1>
+  <p class="sub">The Sacred Duty Toward All Living Beings</p>
+  <p class="hero-body">An ancient Dharmic principle — one of the five Pancha-Maha-Yajnas — prescribing the moral responsibility of every human being toward all living things. Discover its origins, its manifestation in the Ramayana, and the values it encodes for modern ecological leadership.</p>
+  <div class="page-nav-btns">
+    <a href="#abstract" class="btn btn-fill">Explore Origins</a>
+    <a href="page2.html" class="btn btn-out">Next: Framework →</a>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ABSTRACT -->
+<section class="sec abs-sec" id="abstract">
+  <div class="wrap">
+    <span class="slabel">Abstract</span>
+    <h2 class="stitle">The Missing Moral Foundation</h2>
+    <div class="divider"></div>
+    <div class="abs-grid">
+      <div class="abs-text">
+        <p>We live in a time when the natural world is under enormous pressure. Climate change, ecological collapse, and resource depletion aren't distant threats — they're unfolding in real time. And yet, despite decades of data, policy frameworks, and international agreements, meaningful progress remains frustratingly slow.</p>
+        <p>This project argues that the missing ingredient isn't technology or regulation — <strong>it's a moral foundation.</strong></p>
+        <p>The <strong>Bhuta-Dharma Sustainable Leadership Framework (BDSLF)</strong>, developed by Adithyan A and Harini P at Amrita Vishwa Vidyapeetham, Nagercoil Campus, draws on the concept of Bhuta-Yajna — the sacred duty of human beings toward all living things — and the ecological conduct of Lord Rama during his forest exile.</p>
+        <p>Through this lens, classical Dharmic environmental ethics are translated into principles engineers and leaders can actually use today: moving from regulatory compliance to ethical conviction, from obligation to identity.</p>
+      </div>
+      <div class="abs-cards">
+        <div class="abs-card"><h4>Core Thesis</h4><p>The shift from regulatory compliance to ethical conviction — grounded in Dharma — is exactly what environmental governance has been missing. Data and policy are not the limiting factor; moral foundation is.</p></div>
+        <div class="abs-card"><h4>Primary Source</h4><p>Aranya Kanda (Book of the Forest) and Kishkindha Kanda of the Ramayana, supplemented by Yuddha and Uttara Kandas — revealing Rama's sustained ecological conduct over 14 years.</p></div>
+        <div class="abs-card"><h4>Who It's For</h4><p>Generation Z engineers, organizational leaders, and students seeking a values-based, culturally rooted sustainability framework — practical enough to deploy, deep enough to inspire.</p></div>
+        <div class="abs-card"><h4>Submitted By</h4><p>Adithyan A · NC.SC.U4CSE24141 &amp; Harini P · NC.SC.U4CSE24142 · B.Tech CSE Section B · Faculty Mentor: Dr. Sivakami S · March 20, 2026</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PANCHA MAHA YAJNAS -->
+<section class="sec pancha-sec">
+  <div class="wrap">
+    <div class="pancha-hd">
+      <span class="slabel" style="color:var(--saffron)">Conceptual Foundation</span>
+      <h2 class="stitle light">The Five Sacred Duties</h2>
+      <div class="divider c"></div>
+      <p class="sbody">Bhuta-Yajna is one of the Pancha-Maha-Yajnas — the five great sacred duties in the Dharmic tradition. Each represents a category of moral obligation. Bhuta-Yajna specifically charges humans with responsibility toward all living beings in the ecological web.</p>
+    </div>
+    <div class="pancha-grid">
+      <div class="pc feat">
+        <span class="pc-num">I</span>
+        <span class="pc-icon">🌿</span>
+        <div class="pc-name">Bhuta-Yajna</div>
+        <p class="pc-desc">Duty toward all living beings — animals, plants, rivers, forests, entire ecological web. Humans as moral custodians of all life.</p>
+      </div>
+      <div class="pc">
+        <span class="pc-num">II</span>
+        <span class="pc-icon">🔥</span>
+        <div class="pc-name">Deva-Yajna</div>
+        <p class="pc-desc">Duty toward divine forces and natural elements. Ritual offerings and gratitude to cosmic powers sustaining the universe.</p>
+      </div>
+      <div class="pc">
+        <span class="pc-num">III</span>
+        <span class="pc-icon">🏺</span>
+        <div class="pc-name">Pitru-Yajna</div>
+        <p class="pc-desc">Duty toward ancestors and lineage. Honoring those who came before and maintaining continuity of knowledge and wisdom.</p>
+      </div>
+      <div class="pc">
+        <span class="pc-num">IV</span>
+        <span class="pc-icon">🤝</span>
+        <div class="pc-name">Manushya-Yajna</div>
+        <p class="pc-desc">Duty toward fellow human beings. Hospitality, service, and moral obligation to support and uplift society.</p>
+      </div>
+      <div class="pc">
+        <span class="pc-num">V</span>
+        <span class="pc-icon">📿</span>
+        <div class="pc-name">Brahma-Yajna</div>
+        <p class="pc-desc">Duty toward knowledge and sacred learning. Study, preservation, and transmission of Vedic wisdom traditions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW -->
+<section class="sec why-sec" id="background">
+  <div class="wrap">
+    <span class="slabel">Background & Relevance</span>
+    <h2 class="stitle">Why Bhuta-Yajna Today?</h2>
+    <div class="divider"></div>
+    <p class="sbody" style="max-width:700px;margin-bottom:38px;">The environmental crisis isn't a problem of insufficient information — the IPCC has been sounding the alarm for decades. The data is overwhelming. What's been insufficient is the inner moral conviction to act consistently and beyond the minimum required.</p>
+    <div class="why-grid">
+      <div class="wc">
+        <h3>🌏 The Problem with Compliance</h3>
+        <p>Most current environmental governance works through penalties and compliance standards. These create a fundamentally <em>transactional</em> relationship with the natural world. When ecological responsibility is an external obligation, it gets subjected to cost-benefit analysis.</p>
+        <p>Organizations calculate when non-compliance is cheaper than penalties, and compliance becomes the ceiling rather than the floor. Bhuta-Yajna offers something different: ecological responsibility grounded in <strong>Dharma</strong> — in what is inherently right, not what is currently required.</p>
+      </div>
+      <div class="wc">
+        <h3>⚡ Relevance to Engineers & Gen Z</h3>
+        <p>Engineers aren't bystanders to the environmental crisis. Every system designed, every infrastructure decision made, every algorithm written carries ecological consequences. Engineers are co-architects of the world being inherited.</p>
+        <p>Generation Z engineers enter this landscape with heightened environmental awareness — sustainability ranks among their highest professional priorities. But good intentions aren't enough without a <strong>stable ethical framework</strong> to guide decisions when there's pressure to cut corners.</p>
+      </div>
+      <div class="wc">
+        <h3>📚 Need for Value-Based Framework</h3>
+        <p>Value-based frameworks create <em>intrinsic</em> responsibility. When an engineer genuinely understands ecological stewardship as a Dharmic duty — as fundamental as honesty — environmental decision-making becomes part of professional identity, not a compliance checklist.</p>
+        <p>That's the difference this framework makes: moving from obligation to identity, from minimum requirement to natural practice embedded in professional culture.</p>
+      </div>
+      <div class="wc">
+        <h3>📜 Indian Knowledge Systems (IKS)</h3>
+        <p>Ancient Indian texts encode sophisticated ecological knowledge — from sacred groves and river worship to seasonal agricultural cycles calibrated to biodiversity. The BDSLF formally extracts, systematizes, and applies this IKS wisdom in contemporary professional contexts.</p>
+        <p>The Ramayana isn't just a narrative of kings and battles — it's a serious treatise on the relationship between governance and the natural world. NEP 2020 mandates exactly this kind of IKS revitalization.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THEORETICAL FOUNDATION -->
+<section class="sec theory-sec" id="theory">
+  <div class="wrap">
+    <span class="slabel">Theoretical Foundation</span>
+    <h2 class="stitle">Philosophical Underpinnings</h2>
+    <div class="divider"></div>
+    <div class="theory-grid">
+      <div class="tc">
+        <span class="tc-tag">Core Concept</span>
+        <h3>Dharma Philosophy</h3>
+        <p>Dharma isn't a rulebook. It's a dynamic, contextual commitment to right action — one that extends beyond personal morality to encompass our relationship with the natural world. In the Dharmic worldview, nature is sacred, humans are custodians rather than owners, and every action must be evaluated for its consequences across time and species.</p>
+        <p>From this lens, environmental destruction isn't just a policy failure — it's <em>Adharma</em>. A violation of the moral order that sustains life. Bhuta-Yajna makes this explicit: it transforms sustainability from an aspiration into a moral practice.</p>
+      </div>
+      <div class="tc">
+        <span class="tc-tag">Governance Ethics</span>
+        <h3>Rajaneeti — Ethical Governance</h3>
+        <p>Rajaneeti — the principles of ethical governance — runs through the Ramayana beyond political decisions. Rama's willingness to accept exile to uphold Dharma, his protection of forest communities, his consistent prioritization of collective welfare over personal gain — all demonstrate that leadership legitimacy is inseparable from one's ethical relationship with the natural world.</p>
+        <p>This is a direct corrective to the short-termism and environmental neglect that plague modern organizations.</p>
+      </div>
+      <div class="tc">
+        <span class="tc-tag">Primary Sources Used</span>
+        <h3>Ramayana Kandas</h3>
+        <p><strong style="color:var(--gold)">Aranya Kanda</strong> — 14 years of forest life; most sustained ecological conduct.<br/><br/>
+        <strong style="color:var(--gold)">Kishkindha Kanda</strong> — Vanara alliance; ecologically integrated leadership.<br/><br/>
+        <strong style="color:var(--gold)">Yuddha Kanda</strong> — Coalition strength from ecological integration.<br/><br/>
+        <strong style="color:var(--gold)">Uttara Kanda</strong> — Rajadharma and righteous governance reflections.</p>
+      </div>
+      <div class="tc">
+        <span class="tc-tag">National Policy</span>
+        <h3>NEP 2020 Alignment</h3>
+        <p>NEP 2020 mandates the integration of Indian values, ethics, and cultural heritage across educational curricula, with explicit emphasis on holistic development, environmental awareness, and IKS revitalization.</p>
+        <p>The BDSLF directly supports this — providing a structured, pedagogically accessible framework for value-based environmental education that is both culturally resonant and globally applicable. It operationalizes the IKS mandate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RAMAYANA KANDA TABS -->
+<section class="sec rama-sec" id="ramayana">
+  <div class="wrap">
+    <div class="rama-hd">
+      <span class="slabel" style="color:var(--saffron)">Bhuta-Yajna in the Ramayana</span>
+      <h2 class="stitle light">Kanda-by-Kanda Analysis</h2>
+      <div class="divider c"></div>
+      <p class="sbody">Bhuta-Yajna as a formal ritual isn't explicitly narrated in the Ramayana — but its spirit pervades every episode of Rama's forest life. Ecological responsibility is an integrated orientation shaping every decision Rama makes — not a special ritual practice.</p>
+    </div>
+    <div class="tabs">
+      <div class="tab on" onclick="showK('aranya',this)">Aranya Kanda</div>
+      <div class="tab" onclick="showK('kishkindha',this)">Kishkindha Kanda</div>
+      <div class="tab" onclick="showK('yuddha',this)">Yuddha Kanda</div>
+      <div class="tab" onclick="showK('uttara',this)">Uttara Kanda</div>
+    </div>
+    <div id="k-aranya" class="kc on">
+      <div class="ki">
+        <div class="kt">
+          <h3>Aranya Kanda — Book of the Forest</h3>
+          <p>This kanda gives the most sustained and detailed picture of Rama's ecological conduct. During fourteen years in forest exile, Rama lives inside ecosystems — Chitrakuta, Panchavati, Dandakaranya — with genuine reverence.</p>
+          <p>His choice of forest dwellings reflects deliberate sensitivity to ecological systems — sites that minimize disruption to wildlife and existing forest communities. He refuses to exploit natural resources for personal benefit even when he easily could.</p>
+          <p>His protection of the sages of Dandakaranya demonstrates that leadership encompasses responsibility for the entire living community, not merely the human one.</p>
+        </div>
+        <div class="kl">
+          <div class="kli"><strong>Deliberate Habitation</strong><p>Dwelling in forests with ecological sensitivity — choosing locations that minimize disruption to wildlife and existing natural communities.</p></div>
+          <div class="kli"><strong>Non-Exploitation</strong><p>Refusing to exploit natural resources for personal benefit — even when circumstances would have made it easy and justifiable.</p></div>
+          <div class="kli"><strong>Principle Derived</strong><p>Ecological Accountability: taking genuine responsibility for environmental consequences, beyond regulatory minimums.</p></div>
+        </div>
+      </div>
+    </div>
+    <div id="k-kishkindha" class="kc">
+      <div class="ki">
+        <div class="kt">
+          <h3>Kishkindha Kanda — The Vanara Alliance</h3>
+          <p>Rama's alliances with Sugriva, Hanuman, and the vanara communities represent genuine integration with the living world — not just political strategy. He recognized forest peoples and non-human communities as real stakeholders.</p>
+          <p>This kanda provides evidence of inclusive, ecologically integrated leadership. Rama treats the vanara kingdom as partners, not instruments — building coalitions based on mutual respect rather than hierarchical domination.</p>
+        </div>
+        <div class="kl">
+          <div class="kli"><strong>Inclusive Alliance</strong><p>Building genuine partnerships with forest communities, recognizing non-human beings as legitimate stakeholders in governance and decision-making.</p></div>
+          <div class="kli"><strong>Mutual Respect</strong><p>Treating ecological communities as partners with their own agency and rights, not passive resources to be managed.</p></div>
+          <div class="kli"><strong>Principle Derived</strong><p>Inclusive Stakeholder Engagement: forests, rivers, and wildlife are stakeholders — even when they can't speak for themselves.</p></div>
+        </div>
+      </div>
+    </div>
+    <div id="k-yuddha" class="kc">
+      <div class="ki">
+        <div class="kt">
+          <h3>Yuddha Kanda — Strategic Alliance</h3>
+          <p>The Yuddha Kanda demonstrates how ecological integration and alliance-building with diverse communities creates strategic strength. Rama's coalition — vanaras, bears, sages, and diverse forest peoples — defeats an adversary through collective force built on shared values.</p>
+          <p>For modern leaders: genuine ecological partnership isn't just ethically correct — it creates organizational resilience and strategic capacity that exploitative relationships cannot.</p>
+        </div>
+        <div class="kl">
+          <div class="kli"><strong>Coalition Building</strong><p>Assembling diverse coalitions based on shared values — demonstrating that ecological alliance-building creates genuine strategic strength.</p></div>
+          <div class="kli"><strong>Long-range Thinking</strong><p>Strategic decisions evaluated for long-term ecological and social consequences, not just immediate tactical advantage.</p></div>
+          <div class="kli"><strong>Principle Derived</strong><p>Sustainability-Oriented Strategy: building long-term success on ecological health, not at its expense.</p></div>
+        </div>
+      </div>
+    </div>
+    <div id="k-uttara" class="kc">
+      <div class="ki">
+        <div class="kt">
+          <h3>Uttara Kanda — Righteous Governance</h3>
+          <p>The Uttara Kanda reflects on the nature of Rajadharma — the ethical duties of governance. Rama's consistent prioritization of collective welfare over personal gain, his willingness to accept personal sacrifice for Dharmic principles, demonstrates that leadership legitimacy is inseparable from one's relationship with the natural world.</p>
+          <p>This is a direct corrective to the short-termism and environmental neglect that plague many modern organizations.</p>
+        </div>
+        <div class="kl">
+          <div class="kli"><strong>Rajadharma</strong><p>The ethical duties of governance include responsibility for the ecological health of the realm — environmental stewardship is a core function of leadership.</p></div>
+          <div class="kli"><strong>Collective Welfare</strong><p>Consistent prioritization of the collective welfare of all beings — human and non-human — over personal or organizational gain.</p></div>
+          <div class="kli"><strong>Principle Derived</strong><p>Duty-Driven Governance: grounding environmental action in moral obligation, not external enforcement or regulatory pressure.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="sec val-sec" id="values">
+  <div class="wrap">
+    <span class="slabel">Core Values</span>
+    <h2 class="stitle">Five Key Values from the Ramayana</h2>
+    <div class="divider"></div>
+    <p class="sbody" style="max-width:660px;margin-bottom:42px;">These five principles, embodied by Lord Rama in practice, form the ethical backbone of the BDSLF. Each is drawn directly from specific episodes in the Ramayana — not abstract theorizing, but lived conduct.</p>
+    <div class="val-grid">
+      <div class="vc"><span class="vi">💛</span><div class="vn">Compassion</div><span class="vs">Karuna</span><p class="vd">Extending moral consideration beyond the human community to all living beings. Every creature — animal, plant, river — deserves care in decision-making.</p></div>
+      <div class="vc"><span class="vi">🕊️</span><div class="vn">Non-Harm</div><span class="vs">Ahimsa</span><p class="vd">Avoiding unnecessary harm to any living being, operationalized in every ecological decision. Demonstrated by Rama's forest habitation choices and resource use.</p></div>
+      <div class="vc"><span class="vi">🌍</span><div class="vn">Trusteeship</div><span class="vs">Nyasa</span><p class="vd">Natural resources are held in custodianship for all beings across generations — not owned for personal exploitation. Leaders are trustees, not owners.</p></div>
+      <div class="vc"><span class="vi">🌱</span><div class="vn">Coexistence</div><span class="vs">Sahavasan</span><p class="vd">Living within ecological systems rather than dominating or extracting from them. Designing systems that work with natural processes, not against them.</p></div>
+      <div class="vc"><span class="vi">⏳</span><div class="vn">Long-term Vision</div><span class="vs">Drishtanta</span><p class="vd">Acting for the welfare of future generations rather than optimizing for immediate gain. Intergenerational justice as moral responsibility.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT PAGE CTA -->
+<section class="next-cta">
+  <h2>Ready to Explore the BDSLF Framework?</h2>
+  <p>Now that you understand the origins of Bhuta-Yajna and its roots in the Ramayana, discover how these ancient principles are structured into the Bhuta-Dharma Sustainable Leadership Framework — with four pillars, concentric layers, and a corporate case study.</p>
+  <a href="page2.html" class="btn btn-fill" style="background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.3);">Page 2: The BDSLF Framework →</a>
+  <p class="next-meta">Pillars · Layers · Ethical Protocol · Case Study</p>
+</section>
+
+<!-- CHATBOT -->
+<button id="cbtn" onclick="tog()">🌿</button>
+<div id="cwin">
+  <div class="chd"><div class="cav">🌿</div><div class="cinfo"><span class="cname">Dharma Guide</span><span class="cst">● Page 1 · Origins & Concept</span></div><button class="cx" onclick="tog()">✕</button></div>
+  <div class="cms" id="cms"><div class="mb">🙏 Namaste! I'm your guide for <strong>Page 1 — Origins & Concept</strong>. Ask me about Bhuta-Yajna, the Pancha-Maha-Yajnas, Rama's ecological conduct, or the five core values!</div></div>
+  <div class="cchips" id="chips">
+    <span class="chip" onclick="sc('What is Bhuta-Yajna?')">Bhuta-Yajna?</span>
+    <span class="chip" onclick="sc('What are the Pancha-Maha-Yajnas?')">5 Sacred Duties</span>
+    <span class="chip" onclick="sc('What is Aranya Kanda?')">Aranya Kanda</span>
+    <span class="chip" onclick="sc('What is Karuna and Ahimsa?')">Karuna & Ahimsa</span>
+    <span class="chip" onclick="sc('What is Trusteeship Nyasa?')">Trusteeship</span>
+  </div>
+  <div class="cinp"><input id="inp" placeholder="Ask about Bhuta-Yajna origins…" onkeydown="if(event.key==='Enter')send()"/><button id="send" onclick="send()">➤</button></div>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>{const p=document.getElementById('nprog'),h=document.documentElement.scrollHeight-window.innerHeight;p.style.width=(window.scrollY/h*100)+'%';});
+function showK(id,el){document.querySelectorAll('.kc').forEach(c=>c.classList.remove('on'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById('k-'+id).classList.add('on');el.classList.add('on');}
+
+let open=false;
+function tog(){open=!open;document.getElementById('cwin').classList.toggle('open',open);document.getElementById('cbtn').textContent=open?'✕':'🌿';}
+function addM(t,c){const d=document.createElement('div');d.className=c;d.innerHTML=t;const m=document.getElementById('cms');m.appendChild(d);m.scrollTop=m.scrollHeight;}
+
+const KB=[
+  {k:['bhuta-yajna','bhuta yajna','bhutha yajna'],r:'🌿 <b>Bhuta-Yajna</b> is one of the five Pancha-Maha-Yajnas — the sacred duty of every human being toward all living beings. It charges us with moral responsibility toward animals, plants, rivers, forests, and the entire ecological web. It is not just a ritual — it is an integrated ethical orientation that transforms sustainability from an aspiration into a moral practice.'},
+  {k:['pancha','maha yajna','five duties','5 duties','sacred duties'],r:'🔥 The <b>Pancha-Maha-Yajnas</b> are five sacred duties:<br/>1. <b>Bhuta-Yajna</b> — duty toward all living beings<br/>2. <b>Deva-Yajna</b> — duty toward divine/natural forces<br/>3. <b>Pitru-Yajna</b> — duty toward ancestors<br/>4. <b>Manushya-Yajna</b> — duty toward fellow humans<br/>5. <b>Brahma-Yajna</b> — duty toward sacred knowledge<br/><br/>Bhuta-Yajna is the ecological pillar among these five.'},
+  {k:['aranya','forest','chitrakuta','panchavati','dandakaranya'],r:'🌳 <b>Aranya Kanda</b> (Book of the Forest) gives the most sustained evidence of Rama\'s ecological conduct. During 14 years of forest exile — in Chitrakuta, Panchavati, and Dandakaranya — Rama lived inside ecosystems with genuine reverence. He chose dwelling sites that minimized disruption to wildlife, refused to exploit natural resources, and protected the sages of Dandakaranya, showing that leadership means caring for the entire living community.'},
+  {k:['kishkindha','vanara','sugriva','hanuman','alliance'],r:'🐒 <b>Kishkindha Kanda</b> shows Rama\'s alliance with Sugriva, Hanuman, and the vanara communities — representing genuine integration with the living world. He treated forest peoples as real stakeholders and partners, not instruments. This models inclusive, ecologically integrated leadership — the principle of Community Partnership in the BDSLF.'},
+  {k:['yuddha','war','coalition'],r:'⚔️ <b>Yuddha Kanda</b> demonstrates how ecological integration creates strategic strength. Rama\'s diverse coalition — vanaras, bears, sages, forest peoples — shows that genuine ecological partnership creates organizational resilience that exploitative relationships cannot match.'},
+  {k:['uttara','rajadharma','governance'],r:'🏛️ <b>Uttara Kanda</b> reflects on Rajadharma — the ethical duties of governance. Rama\'s consistent prioritization of collective welfare over personal gain demonstrates that leadership legitimacy is inseparable from one\'s relationship with the natural world.'},
+  {k:['karuna','compassion'],r:'💛 <b>Karuna</b> means compassion — extending moral consideration to all living beings, not just humans. In the BDSLF, Karuna means every organizational decision must ask: who else is affected? Every creature, plant, and river deserves to be included in our moral circle of concern.'},
+  {k:['ahimsa','non-harm','nonviolence'],r:'🕊️ <b>Ahimsa</b> means non-harm — avoiding unnecessary harm to any living being, operationalized in every ecological decision. Demonstrated by Rama\'s forest habitation choices and resource use, Ahimsa in engineering means designing systems that do not harm ecosystems as a core constraint, not an afterthought.'},
+  {k:['nyasa','trusteeship','trustee'],r:'🌍 <b>Nyasa (Trusteeship)</b> means natural resources are held in custodianship for all beings across generations — not owned for personal exploitation. Leaders are trustees, not owners. This transforms resource governance: you manage the forest, river, or supply chain on behalf of all life — not just shareholders.'},
+  {k:['sahavasan','coexistence'],r:'🌱 <b>Sahavasan (Coexistence)</b> means living within ecological systems rather than dominating or extracting from them. Engineers practicing Sahavasan design systems that work with natural processes — circular flows, regenerative design, habitat preservation.'},
+  {k:['drishtanta','long-term','vision','intergenerational'],r:'⏳ <b>Drishtanta (Long-term Vision)</b> means acting for the welfare of future generations rather than optimizing for immediate gain. Intergenerational justice as moral responsibility — every engineering decision must ask: what world does this leave behind?'},
+  {k:['five values','core values','values'],r:'✨ The <b>Five Core Values</b> from the Ramayana are:<br/>1. <b>Karuna</b> — Compassion toward all living beings<br/>2. <b>Ahimsa</b> — Non-harm in every decision<br/>3. <b>Nyasa</b> — Trusteeship of natural resources<br/>4. <b>Sahavasan</b> — Coexistence within ecosystems<br/>5. <b>Drishtanta</b> — Long-term vision for future generations'},
+  {k:['dharma','adharma'],r:'☸️ <b>Dharma</b> is a dynamic commitment to right action — extending beyond personal morality to encompass our relationship with the natural world. In this view, environmental destruction is <b>Adharma</b> — a violation of the moral order that sustains life. Bhuta-Yajna makes this explicit: it transforms sustainability from an aspiration into a Dharmic obligation.'},
+  {k:['bdslf','framework','leadership'],r:'🌿 <b>BDSLF</b> stands for Bhuta-Dharma Sustainable Leadership Framework — developed by Adithyan A and Harini P at Amrita Vishwa Vidyapeetham, Nagercoil. It translates Bhuta-Yajna and Ramayana ecological wisdom into actionable principles for engineers and organizations. See Page 2 for the full framework details!'},
+  {k:['harini','adithyan','author','amrita','nagercoil'],r:'📚 This framework was developed by <b>Adithyan A</b> (NC.SC.U4CSE24141) and <b>Harini P</b> (NC.SC.U4CSE24142), B.Tech CSE Section B, Amrita Vishwa Vidyapeetham Nagercoil Campus, under the guidance of Faculty Mentor <b>Dr. Sivakami S</b>, as part of Course 22ADM211 — Leadership Lessons from the Ramayana.'},
+  {k:['hello','hi','namaste','hey'],r:'🙏 Namaste! I\'m Dharma Guide for Page 1. You can ask me about Bhuta-Yajna, the five Pancha-Maha-Yajnas, Rama\'s ecological conduct in the Ramayana (Aranya, Kishkindha, Yuddha, Uttara Kandas), or the five core values like Karuna, Ahimsa, and Nyasa.'},
+];
+
+function reply(txt){
+  const q=txt.toLowerCase();
+  for(const e of KB){if(e.k.some(k=>q.includes(k)))return e.r;}
+  return "🙏 I'm not sure about that. Try asking about: <b>Bhuta-Yajna</b>, the <b>Pancha-Maha-Yajnas</b>, <b>Aranya Kanda</b>, <b>Karuna</b>, <b>Ahimsa</b>, <b>Nyasa</b>, <b>Sahavasan</b>, <b>Drishtanta</b>, or the <b>BDSLF framework</b>.";
+}
+function send(){
+  const i=document.getElementById('inp');const t=i.value.trim();if(!t)return;
+  i.value='';document.getElementById('chips').style.display='none';
+  addM(t,'mu');
+  setTimeout(()=>addM(reply(t),'mb'),400);
+}
+function sc(t){document.getElementById('inp').value=t;send();}
+</script>
+</body>
+</html>

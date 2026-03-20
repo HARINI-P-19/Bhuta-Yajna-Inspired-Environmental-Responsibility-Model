@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BDSLF | Impact, Alignment & Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --saffron:#E8720C;--deep:#B35900;--gold:#C9A84C;
+  --cream:#FAF3E8;--warm:#FDF9F2;
+  --fd:#0D1A0D;--fm:#1A301A;--fl:#2A4A2A;--fa:#3A6A3A;
+  --leaf:#5C8C3E;
+  --td:#1C1208;--tm:#3A2A10;--tl:#7A6040;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Cormorant Garamond',Georgia,serif;background:var(--warm);color:var(--td);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--saffron);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(13,26,13,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,168,76,.1);height:58px;display:flex;align-items:center;padding:0 36px;gap:32px;}
+.nav-logo{font-family:'Cinzel Decorative',serif;font-size:.78rem;color:var(--gold);text-decoration:none;white-space:nowrap;}
+.nav-pages{display:flex;gap:0;list-style:none;margin-left:auto;}
+.nav-pages a{font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,243,232,.45);text-decoration:none;padding:7px 14px;transition:color .2s;}
+.nav-pages a:hover,.nav-pages a.active{color:var(--gold);}
+.nav-pages a.active{border-bottom:2px solid var(--saffron);}
+.nprog{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,var(--saffron),var(--gold));transition:width .1s;}
+
+/* PAGE HERO */
+.phero{background:linear-gradient(160deg,#060E06 0%,var(--fm) 50%,var(--fd) 100%);padding:130px 24px 80px;text-align:center;position:relative;overflow:hidden;}
+.phero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 70% 40%,rgba(201,168,76,.07) 0%,transparent 65%),radial-gradient(ellipse 40% 50% at 30% 65%,rgba(232,114,12,.07) 0%,transparent 65%);}
+.ph-badge{display:inline-block;font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);padding:7px 22px;margin-bottom:28px;animation:fu .8s ease both;}
+.phero h1{font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,5.5vw,4rem);color:var(--cream);line-height:1.1;margin-bottom:14px;animation:fu .8s .12s ease both;}
+.phero h1 em{color:var(--saffron);font-style:normal;}
+.phero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,2.2vw,1.32rem);color:rgba(250,243,232,.6);margin-bottom:30px;animation:fu .8s .24s ease both;}
+.phero-body{max-width:600px;margin:0 auto 38px;font-size:clamp(.93rem,1.7vw,1.05rem);color:rgba(250,243,232,.5);line-height:1.88;animation:fu .8s .36s ease both;}
+.phero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fu .8s .5s ease both;}
+@keyframes fu{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+.btn{font-family:'Josefin Sans',sans-serif;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;padding:12px 32px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .25s;}
+.btn-fill{background:var(--saffron);color:#fff;border:none;}
+.btn-fill:hover{background:var(--deep);transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,114,12,.35);}
+.btn-out{background:transparent;color:var(--gold);border:1px solid rgba(201,168,76,.35);}
+.btn-out:hover{background:rgba(201,168,76,.09);}
+
+/* SECTIONS */
+.sec{padding:88px 24px;}
+.wrap{max-width:1100px;margin:0 auto;}
+.wrap-sm{max-width:820px;margin:0 auto;}
+.slabel{display:block;font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:4px;text-transform:uppercase;color:var(--saffron);margin-bottom:14px;}
+.stitle{font-family:'Cinzel Decorative',serif;font-size:clamp(1.45rem,3.4vw,2.5rem);color:var(--td);margin-bottom:18px;line-height:1.2;}
+.stitle.light{color:var(--cream);}
+.sbody{font-size:clamp(.97rem,1.75vw,1.08rem);color:var(--tl);line-height:1.88;}
+.divider{width:56px;height:2px;background:linear-gradient(90deg,var(--saffron),var(--gold));margin:22px 0;}
+.divider.c{margin-left:auto;margin-right:auto;}
+
+/* SDG */
+.sdg-sec{background:var(--fd);}
+.sdg-hd{text-align:center;margin-bottom:52px;}
+.sdg-hd .sbody{color:rgba(250,243,232,.57);max-width:620px;margin:0 auto;}
+.sdg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px;}
+.sc{background:rgba(250,243,232,.04);border:1px solid rgba(201,168,76,.08);padding:34px 26px;transition:all .3s;}
+.sc:hover{background:rgba(250,243,232,.07);border-color:rgba(201,168,76,.2);}
+.sc-num{font-family:'Cinzel Decorative',serif;font-size:2.6rem;color:var(--saffron);line-height:1;margin-bottom:7px;}
+.sc-title{font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(201,168,76,.58);margin-bottom:18px;}
+.sc-pts{list-style:none;padding:0;display:flex;flex-direction:column;gap:9px;}
+.sc-pts li{font-size:.88rem;color:rgba(250,243,232,.52);padding-left:16px;position:relative;line-height:1.65;}
+.sc-pts li::before{content:'→';position:absolute;left:0;color:var(--saffron);font-size:.8rem;}
+
+/* AMRITA & NEP */
+.align-sec{background:var(--warm);}
+.align-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:44px;}
+@media(max-width:660px){.align-grid{grid-template-columns:1fr;}}
+.ac{padding:40px 34px;border:1px solid rgba(201,168,76,.16);}
+.ac.dark{background:var(--fd);}
+.ac.light{background:var(--cream);}
+.ac h3{font-family:'Cinzel Decorative',serif;font-size:.96rem;margin-bottom:13px;line-height:1.35;}
+.ac.dark h3{color:var(--gold);}
+.ac.light h3{color:var(--td);}
+.ac p{font-size:.95rem;line-height:1.87;margin-bottom:13px;}
+.ac.dark p{color:rgba(250,243,232,.6);}
+.ac.light p{color:var(--tl);}
+.ac strong{color:var(--gold);}
+
+/* ORIGINAL CONTRIBUTIONS */
+.orig-sec{background:var(--cream);}
+.orig-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:44px;}
+@media(max-width:660px){.orig-grid{grid-template-columns:1fr;}}
+.oc{background:var(--fd);padding:34px 30px;position:relative;overflow:hidden;}
+.oc::before{content:attr(data-n);position:absolute;top:-8px;right:14px;font-family:'Cinzel Decorative',serif;font-size:4.5rem;color:rgba(201,168,76,.06);line-height:1;}
+.oc h4{font-family:'Cinzel Decorative',serif;font-size:.88rem;color:var(--gold);margin-bottom:11px;line-height:1.35;}
+.oc p{font-size:.88rem;color:rgba(250,243,232,.58);line-height:1.8;}
+.scale-box{margin-top:38px;background:linear-gradient(135deg,rgba(232,114,12,.07),rgba(201,168,76,.04));border:1px solid rgba(232,114,12,.2);padding:36px 38px;}
+.scale-box h3{font-family:'Cinzel Decorative',serif;font-size:.96rem;color:var(--td);margin-bottom:14px;}
+.scale-box p{font-size:.95rem;color:var(--tl);line-height:1.85;margin-bottom:22px;}
+.scale-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;}
+.sl{text-align:center;padding:18px;background:var(--warm);border:1px solid rgba(201,168,76,.15);}
+.sl-icon{font-size:1.4rem;display:block;margin-bottom:7px;}
+.sl-lbl{font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tm);}
+
+/* REFLECTION */
+.refl-sec{background:var(--fd);}
+.refl-inner{max-width:780px;margin:0 auto;}
+.refl-text p{font-size:1.03rem;color:rgba(250,243,232,.63);line-height:1.92;margin-bottom:16px;font-style:italic;}
+.refl-text p strong{color:var(--gold);font-style:normal;}
+.refl-quote{margin-top:32px;padding:30px 34px;background:rgba(232,114,12,.07);border:1px solid rgba(232,114,12,.18);border-left:4px solid var(--saffron);}
+.refl-quote p{font-size:1.08rem;color:rgba(250,243,232,.8);line-height:1.8;font-style:italic;}
+.refl-quote cite{font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--saffron);display:block;margin-top:11px;}
+
+/* CONCLUSION */
+.conc-sec{background:var(--saffron);padding:80px 24px;text-align:center;}
+.conc-inner{max-width:760px;margin:0 auto;}
+.conc-inner .slabel{color:rgba(255,255,255,.58);}
+.conc-inner .stitle{color:#fff;margin-bottom:24px;}
+.conc-inner p{font-size:1.03rem;color:rgba(255,255,255,.83);line-height:1.9;margin-bottom:15px;}
+.conc-hl{margin:32px 0;padding:28px 32px;background:rgba(0,0,0,.14);font-size:1.15rem;color:#fff;font-style:italic;line-height:1.7;}
+
+/* QUIZ */
+.quiz-sec{background:var(--warm);}
+.quiz-hd{text-align:center;margin-bottom:44px;}
+.qbox{background:var(--cream);border:1px solid rgba(201,168,76,.22);padding:44px;max-width:760px;margin:0 auto;}
+.qq{font-size:1.12rem;color:var(--td);line-height:1.65;margin-bottom:26px;}
+.qopts{display:flex;flex-direction:column;gap:11px;}
+.qopt{background:var(--warm);border:1px solid rgba(201,168,76,.18);padding:15px 19px;cursor:pointer;font-size:.97rem;color:var(--tm);text-align:left;transition:all .2s;font-family:'Cormorant Garamond',serif;}
+.qopt:hover{border-color:var(--saffron);background:rgba(232,114,12,.04);}
+.qopt.ok{background:rgba(74,122,74,.1);border-color:var(--leaf);color:var(--fm);}
+.qopt.no{background:rgba(200,50,50,.07);border-color:rgba(200,50,50,.35);color:#7A1515;}
+.qfb{margin-top:18px;padding:16px 20px;display:none;font-size:.92rem;line-height:1.7;}
+.qfb.show{display:block;}
+.qfb.ok{background:rgba(74,122,74,.1);border-left:3px solid var(--leaf);color:var(--fm);}
+.qfb.no{background:rgba(200,50,50,.07);border-left:3px solid rgba(200,50,50,.45);color:#7A1515;}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;}
+.qprog{font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--tl);}
+.qscore{text-align:center;padding:32px;display:none;}
+.qscore h3{font-family:'Cinzel Decorative',serif;font-size:1.3rem;color:var(--td);margin-bottom:10px;}
+.qscore p{font-size:1rem;color:var(--tl);margin-bottom:22px;}
+
+/* FOOTER */
+footer{background:#060D06;padding:60px 24px;text-align:center;}
+.f-logo{font-family:'Cinzel Decorative',serif;font-size:.95rem;color:var(--gold);display:block;margin-bottom:20px;}
+.f-tag{font-style:italic;font-size:1rem;color:rgba(250,243,232,.38);margin-bottom:28px;}
+.f-meta{font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,243,232,.22);line-height:2.2;}
+.f-nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;}
+.f-nav a{font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(201,168,76,.4);text-decoration:none;transition:color .2s;}
+.f-nav a:hover{color:var(--gold);}
+
+/* CHATBOT */
+#cbtn{position:fixed;bottom:28px;right:28px;z-index:600;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--deep));border:none;cursor:pointer;font-size:1.4rem;color:#fff;box-shadow:0 8px 28px rgba(232,114,12,.48);transition:transform .2s,box-shadow .2s;display:flex;align-items:center;justify-content:center;}
+#cbtn:hover{transform:scale(1.09);}
+#cwin{position:fixed;bottom:100px;right:28px;z-index:600;width:360px;max-height:520px;background:var(--warm);border:1px solid rgba(201,168,76,.22);box-shadow:0 20px 56px rgba(0,0,0,.18);display:flex;flex-direction:column;transform:scale(.87) translateY(18px);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.34,1.56,.64,1);transform-origin:bottom right;}
+#cwin.open{transform:scale(1) translateY(0);opacity:1;pointer-events:auto;}
+.chd{background:linear-gradient(90deg,var(--fd),var(--fl));padding:16px 18px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.cav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.cinfo{flex:1;}.cname{font-family:'Cinzel Decorative',serif;font-size:.76rem;color:var(--cream);display:block;}
+.cst{font-family:'Josefin Sans',sans-serif;font-size:8.5px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;}
+.cx{background:none;border:none;color:rgba(250,243,232,.38);cursor:pointer;font-size:1rem;transition:color .2s;}
+.cx:hover{color:var(--cream);}
+.cms{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:11px;}
+.cms::-webkit-scrollbar{width:3px;}
+.cms::-webkit-scrollbar-thumb{background:rgba(201,168,76,.18);}
+.mb,.mu{max-width:88%;font-size:.88rem;line-height:1.65;padding:11px 15px;}
+.mb{background:var(--cream);color:var(--td);border:1px solid rgba(201,168,76,.14);align-self:flex-start;border-radius:2px 10px 10px 10px;}
+.mu{background:var(--fm);color:var(--cream);align-self:flex-end;border-radius:10px 2px 10px 10px;}
+.tyd{display:flex;gap:4px;align-items:center;padding:11px 15px;background:var(--cream);border:1px solid rgba(201,168,76,.14);align-self:flex-start;width:52px;border-radius:2px 10px 10px 10px;}
+.tyd span{width:5px;height:5px;border-radius:50%;background:var(--tl);animation:bounce 1.2s infinite;}
+.tyd span:nth-child(2){animation-delay:.2s;}.tyd span:nth-child(3){animation-delay:.4s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-5px);}}
+.cchips{padding:0 14px 10px;display:flex;flex-wrap:wrap;gap:6px;}
+.chip{font-family:'Josefin Sans',sans-serif;font-size:8px;letter-spacing:1px;text-transform:uppercase;background:rgba(232,114,12,.07);border:1px solid rgba(232,114,12,.18);color:var(--saffron);padding:5px 10px;cursor:pointer;transition:background .2s;}
+.chip:hover{background:rgba(232,114,12,.14);}
+.cinp{padding:11px 14px;border-top:1px solid rgba(201,168,76,.13);display:flex;gap:9px;flex-shrink:0;}
+#inp{flex:1;border:1px solid rgba(201,168,76,.18);background:var(--cream);padding:9px 13px;font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--td);outline:none;transition:border-color .2s;}
+#inp:focus{border-color:var(--saffron);}
+#send{background:var(--saffron);border:none;color:#fff;padding:9px 15px;cursor:pointer;font-size:.95rem;transition:background .2s;}
+#send:hover{background:var(--deep);}
+@media(max-width:460px){#cwin{width:calc(100vw - 20px);right:10px;}#cbtn{right:14px;bottom:18px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="page1.html">Bhuta-Yajna · BDSLF</a>
+  <ul class="nav-pages">
+    <li><a href="page1.html">① Origins</a></li>
+    <li><a href="page2.html">② Framework</a></li>
+    <li><a href="page3.html" class="active">③ Impact & Quiz</a></li>
+  </ul>
+  <div class="nprog" id="nprog"></div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="phero">
+  <div class="phero-glow"></div>
+  <span class="ph-badge">Page 3 of 3 · Broader Impact & Assessment</span>
+  <h1>Global <em>Alignment</em>,<br/>Reflection & Quiz</h1>
+  <p class="phero-sub">SDGs · Amrita Vision · NEP 2020 · Original Contributions · Conclusion</p>
+  <p class="phero-body">Discover how the BDSLF aligns with global sustainability frameworks, what makes it an original academic contribution, the personal reflection behind it, and test your full understanding with a 10-question knowledge assessment.</p>
+  <div class="phero-btns">
+    <a href="#sdg" class="btn btn-fill">View Alignment</a>
+    <a href="#quiz" class="btn btn-out">Jump to Quiz</a>
+    <a href="page2.html" class="btn btn-out">← Framework</a>
+  </div>
+</section>
+
+<!-- SDG ALIGNMENT -->
+<section class="sec sdg-sec" id="sdg">
+  <div class="wrap">
+    <div class="sdg-hd">
+      <span class="slabel" style="color:var(--saffron)">Broader Alignment</span>
+      <h2 class="stitle light">UN Sustainable Development Goals</h2>
+      <div class="divider c"></div>
+      <p class="sbody">The BDSLF directly advances four of the UN's Sustainable Development Goals, demonstrating that ancient Dharmic wisdom and global sustainability frameworks share the same foundational commitments — separated only by language and century.</p>
+    </div>
+    <div class="sdg-grid">
+      <div class="sc">
+        <div class="sc-num">12</div>
+        <div class="sc-title">Responsible Consumption & Production</div>
+        <ul class="sc-pts">
+          <li>Ethical Resource Governance pillar drives responsible consumption patterns at source</li>
+          <li>Circular economy principles eliminate waste at the design stage, not the disposal stage</li>
+          <li>Full lifecycle accountability replaces linear extract-use-discard models</li>
+          <li>Trusteeship principle reframes production as custodianship, not exploitation</li>
+          <li>Zero-deforestation supply chain commitments with binding verification</li>
+        </ul>
+      </div>
+      <div class="sc">
+        <div class="sc-num">13</div>
+        <div class="sc-title">Climate Action</div>
+        <ul class="sc-pts">
+          <li>Sustainability layer includes specific carbon reduction targets above regulatory minimums</li>
+          <li>Sustainable Innovation pillar mandates regenerative technology development</li>
+          <li>Renewable energy strategy: accelerated transition to 70%+ clean energy in 3 years</li>
+          <li>Climate risk embedded in strategic decision-making through the strategic layer</li>
+          <li>Quarterly ESG reporting with third-party independent verification</li>
+        </ul>
+      </div>
+      <div class="sc">
+        <div class="sc-num">15</div>
+        <div class="sc-title">Life on Land</div>
+        <ul class="sc-pts">
+          <li>Compassionate Coexistence pillar directly protects terrestrial ecosystems in all decisions</li>
+          <li>Active biodiversity conservation programs funded in most-affected ecosystems</li>
+          <li>Zero-deforestation supply chain commitments with binding third-party verification</li>
+          <li>Ahimsa principle operationalized as non-harm to all terrestrial and aquatic life</li>
+          <li>Wildlife habitat considered in every site selection and infrastructure decision</li>
+        </ul>
+      </div>
+      <div class="sc">
+        <div class="sc-num">17</div>
+        <div class="sc-title">Partnerships for the Goals</div>
+        <ul class="sc-pts">
+          <li>Community Partnership pillar builds genuine multi-stakeholder coalitions</li>
+          <li>Coalition-building model drawn directly from Rama's alliance strategy in the Ramayana</li>
+          <li>Indigenous knowledge formally integrated into partnership governance structures</li>
+          <li>Community sustainability councils given real decision-making authority</li>
+          <li>Benefit-sharing mechanisms ensuring communities receive returns from restoration work</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMRITA & NEP -->
+<section class="sec align-sec" id="alignment">
+  <div class="wrap">
+    <span class="slabel">Institutional Alignment</span>
+    <h2 class="stitle">Amrita Vision & NEP 2020</h2>
+    <div class="divider"></div>
+    <div class="align-grid">
+      <div class="ac dark">
+        <h3>🏛️ Alignment with the Amrita Vision</h3>
+        <p>The Amrita vision centers on compassion as the foundation of all education and professional practice. The BDSLF's foundational principle — Bhuta-Yajna — is an expression of compassion in its most expansive form: active duty toward all living beings.</p>
+        <p>It extends the Amrita vision beyond the human community to encompass the entire ecological world. By grounding environmental leadership competencies in Dharmic philosophy and Ramayana narrative, the framework makes ethical education tangible, culturally resonant, and professionally applicable.</p>
+        <p>The framework aims to produce not just skilled engineers, but <strong>ecologically responsible human beings</strong> — which is precisely the Amrita aspiration for holistic, compassion-centered professional formation.</p>
+      </div>
+      <div class="ac light">
+        <h3>📚 Alignment with NEP 2020</h3>
+        <p>NEP 2020 calls for holistic education that addresses cognitive, ethical, ecological, and social dimensions simultaneously. The BDSLF fulfills this across three specific mandates NEP 2020 articulates:</p>
+        <p><strong>Holistic Development:</strong> The framework addresses technical competency, ethical formation, ecological awareness, and community responsibility simultaneously — not as separate modules but as integrated dimensions of professional practice.</p>
+        <p><strong>Ethics and Values Integration:</strong> Dharmic environmental ethics are woven into professional engineering education, not appended as an elective or optional module.</p>
+        <p><strong>IKS Revitalization:</strong> The framework operationalizes the IKS mandate by extracting and applying classical Indian ecological knowledge in a contemporary context — demonstrating that ancient wisdom isn't just historically interesting but practically indispensable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT MAKES IT DIFFERENT -->
+<section class="sec" style="background:var(--cream);" id="orig">
+  <div class="wrap">
+    <span class="slabel">What Makes This Framework Different</span>
+    <h2 class="stitle">Original Contributions</h2>
+    <div class="divider"></div>
+    <p class="sbody" style="max-width:700px;margin-bottom:44px;">Most existing Ramayana-based leadership frameworks focus on Rama as a warrior-king, Hanuman as a mission-driven executor, or Ravana as a cautionary archetype. The BDSLF takes a different angle entirely — it centers the <em>ecological dimensions</em> of the text as the primary source of contemporary leadership principles.</p>
+    <div class="orig-grid">
+      <div class="oc" data-n="01"><h4>Bhuta-Yajna as Core Architecture</h4><p>First leadership framework to derive its core architecture from Bhuta-Yajna rather than from individual heroic characters of the Ramayana. The focus is the <em>duty</em>, not the <em>hero</em> — making the framework universally applicable rather than personality-dependent or role-specific.</p></div>
+      <div class="oc" data-n="02"><h4>Ecological Trusteeship as Leadership Competency</h4><p>Introduction of ecological trusteeship — custodianship rather than ownership of natural resources — as a formal, teachable leadership competency drawn from Dharmic philosophy and operationalized for modern organizational contexts and professional engineering education.</p></div>
+      <div class="oc" data-n="03"><h4>Intergenerational Justice from Ramayana</h4><p>Integration of intergenerational justice as a structured component of the ethical decision protocol, grounded in Ramayana narrative rather than purely in Western environmental ethics. Ancient text, contemporary application — bridging IKS and global sustainability science.</p></div>
+      <div class="oc" data-n="04"><h4>AI & Technology Sector Application</h4><p>Application to AI and technology sector environmental governance — a novel context for Ramayana-based leadership models. Every algorithm has ecological consequences; every system design is an ecological act; every engineer is a co-architect of the world being inherited.</p></div>
+    </div>
+    <div class="scale-box">
+      <h3>📐 Scalability — From Individual to National Policy</h3>
+      <p>Because the BDSLF is principle-based rather than sector-specific, it can be adapted at multiple scales simultaneously. The same Dharmic core — Ecological Dharma and the four pillars — applies differently depending on context, without requiring different frameworks for different scales of application.</p>
+      <div class="scale-levels">
+        <div class="sl"><span class="sl-icon">👤</span><span class="sl-lbl">Individual Engineer</span></div>
+        <div class="sl"><span class="sl-icon">👥</span><span class="sl-lbl">Project Teams</span></div>
+        <div class="sl"><span class="sl-icon">🏢</span><span class="sl-lbl">Organizations</span></div>
+        <div class="sl"><span class="sl-icon">🏛️</span><span class="sl-lbl">National Policy</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL REFLECTION -->
+<section class="sec refl-sec" id="reflection">
+  <div class="wrap">
+    <div class="refl-inner">
+      <span class="slabel" style="color:var(--saffron)">Personal Reflection — Adithyan A &amp; Harini P</span>
+      <h2 class="stitle light">What Bhuta-Yajna Taught Me</h2>
+      <div class="divider"></div>
+      <div class="refl-text">
+        <p>Working on this project genuinely shifted something in how I think about environmental problems. I came in approaching sustainability mostly as a technical challenge — a question of better engineering solutions, smarter policy, more efficient systems.</p>
+        <p>What Bhuta-Yajna taught me is that <strong>those challenges, while real, are secondary.</strong> The primary challenge is ethical.</p>
+        <p>We don't lack the technology to transition to renewable energy. We don't lack the data to understand what deforestation is doing to the planet. We don't lack the engineering knowledge to design circular production systems. <strong>What we've struggled to sustain is the inner conviction that we are morally obligated to do these things regardless of short-term economic cost.</strong></p>
+        <p>Bhuta-Yajna provides that conviction. It doesn't ask whether ecological stewardship is profitable. It asks whether it is <em>right.</em></p>
+      </div>
+      <div class="refl-quote">
+        <p>"As a future engineer, I intend to carry that question into every professional decision I make — not as an abstract philosophical commitment, but as a practical disciplinary standard. Before I build something, I want to be able to answer honestly: does this honor my duty toward the living world? That, I now understand, is what Dharma-based leadership actually means."</p>
+        <cite>— Adithyan A &amp; Harini P, B.Tech CSE Section B, Amrita Vishwa Vidyapeetham, Nagercoil · March 2026</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="conc-sec" id="conclusion">
+  <div class="conc-inner">
+    <span class="slabel">Conclusion</span>
+    <h2 class="stitle">A Single, Indivisible Value</h2>
+    <p>The BDSLF is a systematic attempt to bridge two urgent imperatives: the immediate need for effective environmental leadership, and the deeper need for that leadership to be grounded in stable, culturally meaningful values.</p>
+    <p>The Ramayana's ecological chapters aren't incidental narrative details. They constitute a sophisticated environmental ethics that anticipates, in many respects, the most advanced contemporary thinking on sustainability, intergenerational justice, and the moral standing of non-human life.</p>
+    <div class="conc-hl">"Ecological responsibility isn't a constraint on leadership — it's its most essential expression. Those who lead without caring for the world they lead within are not truly leading at all."</div>
+    <p>In an era of accelerating climate disruption, biodiversity collapse, and ecological debt, Bhuta-Yajna offers something urgently needed: a moral tradition that has always understood that human flourishing and ecological health are not competing values — <strong>they are a single, indivisible one.</strong></p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="sec quiz-sec" id="quiz">
+  <div class="wrap">
+    <div class="quiz-hd">
+      <span class="slabel">Knowledge Assessment</span>
+      <h2 class="stitle">10-Question Quiz</h2>
+      <div class="divider c"></div>
+      <p class="sbody" style="max-width:560px;margin:0 auto;">Test your understanding of Bhuta-Yajna and the complete BDSLF framework across all three pages. Questions cover origins, values, pillars, alignment, and application.</p>
+    </div>
+    <div class="qbox">
+      <p class="qq" id="qq"></p>
+      <div class="qopts" id="qopts"></div>
+      <div class="qfb" id="qfb"></div>
+      <div class="qscore" id="qscore"><h3 id="sc-title"></h3><p id="sc-msg"></p><button class="btn btn-fill" onclick="restart()">↺ Restart Quiz</button></div>
+      <div class="qnav" id="qnav">
+        <span class="qprog" id="qprog"></span>
+        <button class="btn btn-fill" id="qnext" style="display:none;" onclick="nextQ()">Next →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="f-logo">Bhuta-Yajna · BDSLF Framework</span>
+  <p class="f-tag">"Ecological stewardship isn't a cost to be minimized — it's a foundation to build upon."</p>
+  <div class="f-nav">
+    <a href="page1.html">① Origins & Concept</a>
+    <a href="page2.html">② The BDSLF Framework</a>
+    <a href="page3.html">③ Impact & Quiz</a>
+  </div>
+  <p class="f-meta">
+    Mini Project · Course 22ADM211 · Leadership Lessons from Ramayana<br/>
+    Adithyan A · NC.SC.U4CSE24141 &amp; Harini P · NC.SC.U4CSE24142 · B.Tech CSE Section B<br/>
+    Faculty Mentor: Dr. Sivakami S<br/>
+    Amrita Vishwa Vidyapeetham · Nagercoil Campus · March 20, 2026
+  </p>
+</footer>
+
+<!-- CHATBOT -->
+<button id="cbtn" onclick="tog()">🌿</button>
+<div id="cwin">
+  <div class="chd"><div class="cav">🌿</div><div class="cinfo"><span class="cname">Dharma Guide</span><span class="cst">● Page 3 · Impact & Assessment</span></div><button class="cx" onclick="tog()">✕</button></div>
+  <div class="cms" id="cms"><div class="mb">🙏 Welcome to Page 3! Ask me about <strong>SDG alignment, Amrita Vision, NEP 2020, original contributions</strong>, or get help understanding the quiz topics!</div></div>
+  <div class="cchips" id="chips">
+    <span class="chip" onclick="sc('How does BDSLF align with SDGs?')">SDG Alignment</span>
+    <span class="chip" onclick="sc('How does BDSLF align with NEP 2020?')">NEP 2020 & IKS</span>
+    <span class="chip" onclick="sc('What are the original contributions?')">Original Contributions</span>
+    <span class="chip" onclick="sc('What is the scalability of BDSLF?')">Scalability</span>
+    <span class="chip" onclick="sc('What is the conclusion of BDSLF?')">Conclusion</span>
+  </div>
+  <div class="cinp"><input id="inp" placeholder="Ask about SDGs, contributions, quiz…" onkeydown="if(event.key==='Enter')send()"/><button id="send" onclick="send()">➤</button></div>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>{const p=document.getElementById('nprog'),h=document.documentElement.scrollHeight-window.innerHeight;p.style.width=(window.scrollY/h*100)+'%';});
+
+// QUIZ
+const qs=[
+  {q:"Bhuta-Yajna is one of the Pancha-Maha-Yajnas. What is its specific charge?",opts:["Worship of deities through fire rituals","Moral responsibility toward all living beings","Respect and offerings to ancestors","Study and preservation of sacred texts"],c:1,e:"Bhuta-Yajna specifically charges humans with moral responsibility toward all living beings — animals, plants, rivers, forests, and the entire ecological web. It is the ecological duty among the five sacred duties."},
+  {q:"Which kanda of the Ramayana provides the most sustained evidence of Rama's ecological conduct?",opts:["Bala Kanda (Childhood)","Kishkindha Kanda (Vanara Kingdom)","Aranya Kanda (Book of the Forest)","Yuddha Kanda (War)"],c:2,e:"The Aranya Kanda — the Book of the Forest — gives us the most detailed picture of Rama's ecological conduct across fourteen years of forest exile in Chitrakuta, Panchavati, and Dandakaranya."},
+  {q:"What sits at the innermost core of the BDSLF concentric model?",opts:["Community Partnership","SDG Alignment","Sustainable Innovation","Ecological Dharma"],c:3,e:"Ecological Dharma is the foundational principle at the innermost core. It serves as a practical filter for every decision: 'Does this honor my duty toward the living world?' — an orientation, not a checkbox."},
+  {q:"The concept of Trusteeship (Nyasa) in the BDSLF means:",opts:["Owning natural resources for organizational benefit","Minimizing environmental fines and penalties","Holding natural resources in custodianship for all beings across generations","Delegating environmental decisions to specialists"],c:2,e:"Trusteeship means humans are custodians, not owners, of natural resources. Natural resources are held in trust for all beings across generations — engineers and organizations manage them on behalf of all life."},
+  {q:"Which BDSLF pillar is drawn from Rama's inclusive alliance with the vanara communities?",opts:["Sustainable Innovation","Ethical Resource Governance","Compassionate Coexistence","Community Partnership"],c:3,e:"Community Partnership is drawn directly from Rama's inclusive alliance-building with Sugriva, Hanuman, and the vanara kingdom — recognizing those closest to ecological systems understand them most deeply."},
+  {q:"In the BDSLF Ethical Decision Protocol, which question addresses intergenerational justice?",opts:["Does this harm any ecosystem or community?","Is this aligned with our Ecological Dharma?","Is this fair to future generations who will inherit the consequences?","Have all stakeholders been considered?"],c:2,e:"Question 3 — 'Is this fair to future generations who will inherit the full consequences?' — directly addresses intergenerational justice, one of the BDSLF's most original contributions to environmental ethics."},
+  {q:"The BDSLF aligns with which group of UN SDGs?",opts:["SDG 1, 2, and 3","SDG 12, 13, 15, and 17","SDG 4, 5, and 6","SDG 7, 8, and 9"],c:1,e:"The BDSLF directly advances SDG 12 (Responsible Consumption), SDG 13 (Climate Action), SDG 15 (Life on Land), and SDG 17 (Partnerships for the Goals) — each mapped to specific pillars and layers."},
+  {q:"What is the key distinction the BDSLF makes about environmental compliance?",opts:["Compliance is optional for innovative companies","Compliance should be the ceiling of ambition","Compliance is the floor — Dharmic conviction goes far beyond the minimum","Compliance and ethics are fundamentally the same thing"],c:2,e:"A central BDSLF insight: compliance becomes the floor, not the ceiling. Dharmic ecological responsibility — grounded in moral conviction — goes far beyond what regulations require. The shift is from obligation to identity."},
+  {q:"NEP 2020 alignment in the BDSLF is fulfilled across three specific mandates. Which is NOT one of them?",opts:["Holistic Development","Ethics and Values Integration","IKS Revitalization","International Accreditation"],c:3,e:"The three NEP 2020 mandates the BDSLF fulfills are: Holistic Development, Ethics and Values Integration, and IKS (Indian Knowledge Systems) Revitalization. International Accreditation is not one of the mandates."},
+  {q:"According to the personal reflection in this project, what does Bhuta-Yajna teach above all?",opts:["Better engineering technologies are the priority","Environmental data and IPCC reports are the limiting factor","The primary challenge is ethical, not technical","Regulatory frameworks need to be stronger"],c:2,e:"The reflection concludes that the primary challenge is ethical, not technical. We don't lack the technology or data — we've lacked the inner moral conviction that ecological stewardship is obligatory regardless of short-term economic cost."}
+];
+
+let curr=0,score=0,done=false;
+function loadQ(){
+  const q=qs[curr];
+  document.getElementById('qq').textContent=q.q;
+  const o=document.getElementById('qopts');o.innerHTML='';
+  q.opts.forEach((opt,i)=>{const b=document.createElement('button');b.className='qopt';b.textContent=opt;b.onclick=()=>sel(i);o.appendChild(b);});
+  document.getElementById('qfb').className='qfb';document.getElementById('qfb').textContent='';
+  document.getElementById('qnext').style.display='none';
+  document.getElementById('qprog').textContent=`Question ${curr+1} of ${qs.length}`;
+  document.getElementById('qscore').style.display='none';
+  document.getElementById('qnav').style.display='flex';
+  done=false;
+}
+function sel(i){
+  if(done)return;done=true;
+  const q=qs[curr];
+  document.querySelectorAll('.qopt').forEach(b=>b.style.pointerEvents='none');
+  document.querySelectorAll('.qopt')[i].classList.add(i===q.c?'ok':'no');
+  document.querySelectorAll('.qopt')[q.c].classList.add('ok');
+  if(i===q.c)score++;
+  const fb=document.getElementById('qfb');
+  fb.textContent=(i===q.c?'✓ Correct! ':'✗ Not quite. ')+q.e;
+  fb.className='qfb show '+(i===q.c?'ok':'no');
+  const nb=document.getElementById('qnext');nb.style.display='inline-block';
+  nb.textContent=curr<qs.length-1?'Next →':'See Results';
+}
+function nextQ(){curr++;if(curr>=qs.length)showScore();else loadQ();}
+function showScore(){
+  document.getElementById('qopts').innerHTML='';document.getElementById('qfb').className='qfb';
+  document.getElementById('qnext').style.display='none';document.getElementById('qprog').textContent='';
+  const pct=Math.round(score/qs.length*100);
+  document.getElementById('sc-title').textContent=`You scored ${score} out of ${qs.length} (${pct}%)`;
+  document.getElementById('sc-msg').textContent=pct>=90?'🌿 Excellent! You have a deep, comprehensive understanding of Bhuta-Yajna and the entire BDSLF framework. A true Dharmic leader!':pct>=70?'🔥 Great work! You have a solid grasp of the core concepts. Review the pillars and SDG sections to perfect your understanding.':pct>=50?'📚 Good start! Revisit all three pages for deeper learning, especially the framework pillars and ethical protocol.':'🌱 Keep exploring! Read through all three pages again — the concepts of Bhuta-Yajna and Ecological Dharma take time to internalize deeply.';
+  document.getElementById('qscore').style.display='block';
+}
+function restart(){curr=0;score=0;loadQ();}
+loadQ();
+
+// CHATBOT
+let open=false;
+function tog(){open=!open;document.getElementById('cwin').classList.toggle('open',open);document.getElementById('cbtn').textContent=open?'✕':'🌿';}
+function addM(t,c){const d=document.createElement('div');d.className=c;d.innerHTML=t;const m=document.getElementById('cms');m.appendChild(d);m.scrollTop=m.scrollHeight;}
+
+const KB=[
+  {k:['sdg','sustainable development','sdg 12','sdg 13','sdg 15','sdg 17'],r:'🌐 <b>BDSLF aligns with 4 UN SDGs:</b><br/><b>SDG 12</b> (Responsible Consumption) — Ethical Resource Governance pillar, circular economy, trusteeship principle<br/><b>SDG 13</b> (Climate Action) — Sustainable Innovation pillar, 70%+ renewable energy in 3 years, quarterly ESG reporting<br/><b>SDG 15</b> (Life on Land) — Compassionate Coexistence pillar, biodiversity conservation, zero-deforestation<br/><b>SDG 17</b> (Partnerships) — Community Partnership pillar, Rama\'s alliance model, indigenous knowledge integration'},
+  {k:['nep','nep 2020','national education'],r:'📚 <b>BDSLF fulfills 3 NEP 2020 mandates:</b><br/>1. <b>Holistic Development</b> — addresses technical, ethical, ecological, and social dimensions simultaneously<br/>2. <b>Ethics and Values Integration</b> — Dharmic environmental ethics woven into engineering education, not appended as elective<br/>3. <b>IKS Revitalization</b> — classical Indian ecological knowledge extracted and applied in contemporary professional context'},
+  {k:['iks','indian knowledge','revitali'],r:'🏺 <b>IKS (Indian Knowledge Systems)</b> — NEP 2020 mandates revitalizing ancient Indian knowledge. BDSLF operationalizes this by extracting ecological wisdom from the Ramayana and applying it to modern engineering practice, showing that ancient wisdom is not just historically interesting but practically indispensable.'},
+  {k:['amrita','amrita vision','amrita university'],r:'🏛️ <b>Amrita Vision</b> centers on compassion as the foundation of all education. BDSLF extends this vision from the human community to the entire ecological world. The framework aims to produce not just skilled engineers, but <b>ecologically responsible human beings</b> — which is precisely the Amrita aspiration for holistic, compassion-centered professional formation.'},
+  {k:['original contribution','what makes','different','unique','novel'],r:'✨ <b>4 Original Contributions of BDSLF:</b><br/>1. First framework using <b>Bhuta-Yajna</b> (the duty, not the hero) as core architecture — universally applicable<br/>2. <b>Ecological Trusteeship</b> as a formal, teachable leadership competency from Dharmic philosophy<br/>3. <b>Intergenerational justice</b> grounded in Ramayana narrative, not just Western environmental ethics<br/>4. Application to <b>AI/tech sector</b> — a novel context for Ramayana-based leadership models'},
+  {k:['scalab','scale','individual','team','organization','national','policy'],r:'📐 <b>Scalability</b> — BDSLF is principle-based, not sector-specific, so it applies at multiple scales:<br/>👤 <b>Individual Engineer</b> — personal ethical compass for every design decision<br/>👥 <b>Project Teams</b> — shared moral vocabulary for collaborative decisions<br/>🏢 <b>Organizations</b> — ESG frameworks, corporate culture, governance structures<br/>🏛️ <b>National Policy</b> — IKS integration in professional education'},
+  {k:['conclusion','indivisible','flourishing'],r:'🌿 <b>Conclusion</b> — The BDSLF bridges two urgent imperatives: effective environmental leadership and culturally meaningful values. The Ramayana\'s ecological chapters constitute a sophisticated environmental ethics that anticipates contemporary sustainability thinking. <br/><br/>The key insight: <em>Human flourishing and ecological health are not competing values — they are a single, indivisible one.</em>'},
+  {k:['reflection','harini','adithyan','personal','taught me'],r:'💭 <b>Personal Reflection (Adithyan A &amp; Harini P)</b> — Sustainability is not primarily a technical challenge — it is an ethical one. We don\'t lack technology, data, or engineering knowledge. What we\'ve lacked is inner moral conviction that ecological stewardship is obligatory regardless of short-term cost. Bhuta-Yajna provides that conviction — it asks not whether stewardship is profitable, but whether it is <em>right</em>.'},
+  {k:['quiz','question','help','answer'],r:'📝 <b>Quiz Tips:</b> The 10 questions cover all three pages. Key topics to review:<br/>• Bhuta-Yajna = ecological duty among Pancha-Maha-Yajnas<br/>• Aranya Kanda = most sustained ecological evidence<br/>• Ecological Dharma = innermost core of BDSLF<br/>• Nyasa = Trusteeship (custodians, not owners)<br/>• Pillar IV = Community Partnership (from vanara alliances)<br/>• BDSLF SDGs = 12, 13, 15, 17<br/>• Compliance = floor, not ceiling'},
+  {k:['hello','hi','namaste','hey'],r:'🙏 Namaste! I\'m Dharma Guide for Page 3. You can ask me about: <b>SDG Alignment</b>, <b>NEP 2020 & IKS</b>, <b>Amrita Vision</b>, <b>Original Contributions</b>, <b>Scalability</b>, <b>Conclusion</b>, <b>Harini\'s Reflection</b>, or <b>Quiz help</b>.'},
+];
+
+function reply(txt){
+  const q=txt.toLowerCase();
+  for(const e of KB){if(e.k.some(k=>q.includes(k)))return e.r;}
+  return "🙏 I'm not sure about that. Try asking about: <b>SDG Alignment</b>, <b>NEP 2020</b>, <b>Amrita Vision</b>, <b>Original Contributions</b>, <b>Scalability</b>, or <b>Quiz help</b>.";
+}
+function send(){
+  const i=document.getElementById('inp');const t=i.value.trim();if(!t)return;
+  i.value='';document.getElementById('chips').style.display='none';
+  addM(t,'mu');
+  setTimeout(()=>addM(reply(t),'mb'),400);
+}
+function sc(t){document.getElementById('inp').value=t;send();}
+</script>
+</body>
+</html>
